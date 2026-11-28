@@ -19,24 +19,39 @@ bool IsHeadshot(int type)
 	return (type == TF_CUSTOM_HEADSHOT || type == TF_CUSTOM_HEADSHOT_DECAPITATION);
 }
 
-any Min(any a, any b)
+int Min(int a, int b)
 {
 	return (a <= b) ? a : b;
 }
 
-any Max(any a, any b)
+int Max(int a, int b)
 {
 	return (a >= b) ? a : b;
 }
 
-any Clamp(any val, any min, any max)
+int Clamp(int val, int min, int max)
 {
 	return Min(Max(val, min), max);
 }
 
-any Abs(any val)
+int Abs(int val)
 {
 	return (val < 0) ? -val : val;
+}
+
+float FloatMin(float a, float b)
+{
+	return (a <= b) ? a : b;
+}
+
+float FloatMax(float a, float b)
+{
+	return (a >= b) ? a : b;
+}
+
+float FloatClamp(float val, float min, float max)
+{
+	return FloatMin(FloatMax(val, min), max);
 }
 
 bool IsValidClient(int client)
@@ -224,11 +239,11 @@ float CalculateTeamCatchupMultiplier(TFTeam team)
 	int totalCredits = myCredits + enemyCredits;
 	
 	int creditDiff = enemyCredits - myCredits;
-	float threshold = Max(sm_mvm_currency_team_catchup_base_threshold.FloatValue + (totalCredits * sm_mvm_currency_team_catchup_threshold_scale.FloatValue), 1.0);
+	float threshold = FloatMax(sm_mvm_currency_team_catchup_base_threshold.FloatValue + (totalCredits * sm_mvm_currency_team_catchup_threshold_scale.FloatValue), 1.0);
 	float thresholdDiff = float(creditDiff) / threshold;
 
 	float mult = 1.0 + (thresholdDiff * sm_mvm_currency_team_catchup_multiplier_strength.FloatValue);
-	return Clamp(mult, sm_mvm_currency_team_catchup_min.FloatValue, sm_mvm_currency_team_catchup_max.FloatValue);
+	return FloatClamp(mult, sm_mvm_currency_team_catchup_min.FloatValue, sm_mvm_currency_team_catchup_max.FloatValue);
 }
 
 float CalculatePlayerCountMultiplier()
@@ -255,7 +270,7 @@ float CalculatePlayerCountMultiplier()
 		mult = 1.0 + slope * float(playerCount - baseCount);
 	}
 	
-	return Clamp(mult, minMult, maxMult);
+	return FloatClamp(mult, minMult, maxMult);
 }
 
 int FormatCurrencyAmount(int amount, char[] buffer, int maxlength)
