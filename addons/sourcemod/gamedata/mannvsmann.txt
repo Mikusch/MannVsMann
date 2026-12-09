@@ -95,7 +95,7 @@
 			{
 				"linux"		"@_ZN15CTFPlayerShared23ConditionGameRulesThinkEv"
 				"linux64"	"@_ZN15CTFPlayerShared23ConditionGameRulesThinkEv"
-				"windows"	"\x53\x8B\xDC\x83\xEC\x08\x83\xE4\xF0\x83\xC4\x04\x55\x8B\x6B\x04\x89\x6C\x24\x04\x8B\xEC\x81\xEC\x08\x01\x00\x00\x56\x57\x8B\xF9\x89\x7D\xC8"
+				"windows"	"\x53\x8B\xDC\x83\xEC\x08\x83\xE4\xF0\x83\xC4\x04\x55\x8B\x6B\x04\x89\x6C\x24\x04\x8B\xEC\x81\xEC\x28\x01\x00\x00\x56\x57\x8B\xF9\x89\x7D\xB4"
 				"windows64"	"\x48\x8B\xC4\x48\x89\x48\x08\x55\x53\x56\x57\x41\x54\x41\x56"
 			}
 			// "WeaponMedigun_Vaccinator.Charged_tier_0%d" -> further up after a GetChargeType() call
@@ -112,14 +112,14 @@
 				"linux"		"@_ZN15CTFPlayerShared29RadiusCurrencyCollectionCheckEv"
 				"linux64"	"@_ZN15CTFPlayerShared29RadiusCurrencyCollectionCheckEv"
 				"windows"	"\x55\x8B\xEC\x83\xEC\x28\x57\x8B\xF9\x89\x7D\xF0"
-				"windows64"	"\x40\x56\x48\x81\xEC\xB0\x00\x00\x00"
+				"windows64"	"\x40\x56\x48\x81\xEC\xB0\x00\x00\x00\x48\x8B\xF1\x48\x8B\x89\xC0\x01\x00\x00"
 			}
 			// "cloak_blink_time_penalty" -> near the bottom of the function below an IsPlayerClass(8) check
 			"CTFPlayerShared::RadiusSpyScan"
 			{
 				"linux"		"@_ZN15CTFPlayerShared13RadiusSpyScanEv"
 				"linux64"	"@_ZN15CTFPlayerShared13RadiusSpyScanEv"
-				"windows"	"\x55\x8B\xEC\x83\xEC\x1C\x56\x8B\xF1\x89\x75\xF8"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x20\x56\x8B\xF1\x89\x75\xF8"
 				"windows64"	"\x41\x55\x48\x81\xEC\x80\x00\x00\x00\x4C\x8B\xE9\x48\x8B\x89\xC0\x01\x00\x00"
 			}
 			// "falling_impact_radius_stun" -> further down after attribute-related calls
@@ -127,7 +127,7 @@
 			{
 				"linux"		"@_ZN15CTFPlayerShared19ApplyRocketPackStunEf"
 				"linux64"	"@_ZN15CTFPlayerShared19ApplyRocketPackStunEf"
-				"windows"	"\x55\x8B\xEC\xF3\x0F\x10\x05\x2A\x2A\x2A\x2A\x83\xEC\x7C"
+				"windows"	"\x55\x8B\xEC\xD9\x45\x08\x83\xEC\x7C"
 				"windows64"	"\x48\x8B\xC4\x55\x48\x81\xEC\x40\x01\x00\x00"
 			}
 			// "mark_for_death_on_building_pickup" -> a call with two int params further up in the function
@@ -143,7 +143,7 @@
 			{
 				"linux"		"@_ZN9CTFPlayer16DropCurrencyPackE17CurrencyRewards_tibP11CBasePlayer"
 				"linux64"	"@_ZN9CTFPlayer16DropCurrencyPackE17CurrencyRewards_tibP11CBasePlayer"
-				"windows"	"\x55\x8B\xEC\x83\xEC\x18\x57\x8B\xF9\x8B\x07"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x24\x57\x8B\xF9\x8B\x07"
 				"windows64"	"\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x18\x48\x89\x74\x24\x20\x57\x48\x83\xEC\x70"
 			}
 			// called a few blocks after function with unique x-ref string "enable_misc2_noisemaker"
@@ -183,8 +183,8 @@
 			{
 				"linux"		"@_ZN11CBaseObject18FindSnapToBuildPosEPS_"
 				"linux64"	"@_ZN11CBaseObject18FindSnapToBuildPosEPS_"
-				"windows"	"\x55\x8B\xEC\x83\xEC\x58\x53\x57\x8B\xF9\x89\x7D\xF4"
-				"windows64"	"\x48\x89\x4C\x24\x08\x53\x57\x41\x54\x48\x81\xEC\xD0\x00\x00\x00"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x5C\x53\x8B\xD9\x57"
+				"windows64"	"\x48\x89\x4C\x24\x08\x53\x41\x54\x41\x57"
 			}
 			// "upgrade_rate_mod" -> the next non-attribute call
 			"CBaseObject::ShouldQuickBuild"
@@ -215,7 +215,7 @@
 			{
 				"linux"		"@_ZN8CTFKnife31CanPerformBackstabAgainstTargetEP9CTFPlayer"
 				"linux64"	"@_ZN8CTFKnife31CanPerformBackstabAgainstTargetEP9CTFPlayer"
-				"windows"	"\x55\x8B\xEC\x51\x53\x56\x8B\x75\x08\x8B\xD9\x57\x85\xF6\x0F\x84\x2A\x2A\x2A\x2A\x6A\x01"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x3C\x53\x56\x57\x8B\x7D\x08\x8B\xD9\x85\xFF\x0F\x84\x2A\x2A\x2A\x2A\x6A\x01"
 				"windows64"	"\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x57\x48\x83\xEC\x40\x0F\x29\x74\x24\x30"
 			}
 			// "mvm_soldier_shockwave"
@@ -231,7 +231,7 @@
 			{
 				"linux"		"@_ZN14CTFSniperRifle17ExplosiveHeadShotEP9CTFPlayerS1_"
 				"linux64"	"@_ZN14CTFSniperRifle17ExplosiveHeadShotEP9CTFPlayerS1_"
-				"windows"	"\x55\x8B\xEC\x81\xEC\x0C\x02\x00\x00\x56\x57\x8B\x7D\x08"
+				"windows"	"\x55\x8B\xEC\x81\xEC\x18\x02\x00\x00\x56\x57"
 				"windows64"	"\x48\x85\xD2\x0F\x84\x2A\x2A\x2A\x2A\x48\x8B\xC4\x55\x56\x41\x55"
 			}
 			// "AI node graph corrupt\n" -> last function call
